@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دوري الدومينو — نظام إدارة كامل</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- اللوجو الكبير في النص كخلفية -->
+<div class="logo-background"></div>
+
+<!-- اللوجو الصغير فوق على الشمال -->
+<div class="logo-top">
+  <img src="logo.png" alt="Logo">
+</div>
+
+<div class="domino-piece"><svg width="100" height="150" viewBox="0 0 70 140" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="2" width="66" height="136" rx="10" ry="10" fill="#fff" stroke="#000" stroke-width="4"/>
+  <line x1="0" y1="70" x2="100" y2="70" stroke="#000" stroke-width="4"/>
+  <circle cx="22" cy="40" r="7" fill="#000"/>
+  <circle cx="48" cy="40" r="7" fill="#000"/>
+  <circle cx="22" cy="40" r="7" fill="#000"/>
+  <circle cx="48" cy="40" r="7" fill="#000"/>
+</svg>
+</div>
+
+<div class="container" id="page-main">
+  <div class="card header">
+    <h1>🎲 دوري الدومينو 🎲</h1>
+    <div class="row">
+      <button onclick="enterAudience()">أنا من الجمهور</button>
+      <button class="secondary" onclick="enterOrganizer()">أنا من المنظمين</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>بطولة الدومينو الكبرى</h3>
+    <div class="muted">
+      الدومينو ليست مجرد لعبة، إنها استراتيجية وذكاء وتحدي
+    </div>
+  </div>
+</div>
+
+<div class="container hidden" id="page-login">
+  <div class="card header">
+    <h2>تسجيل دخول المنظم</h2>
+    <div class="row">
+      <input id="login-user" placeholder="user">
+      <input id="login-pass" placeholder="pass" type="password">
+      <button onclick="doLogin()">دخول</button>
+      <button class="ghost" onclick="goHome()">رجوع</button>
+    </div>
+  </div>
+</div>
+
+<div class="container hidden" id="page-audience">
+  <div class="card header">
+    <h2>🎲 عرض جدول النتائج</h2>
+    <div class="row">
+      <button class="ghost" onclick="goHome()">الصفحة الرئيسية</button>
+    </div>
+  </div>
+
+  <div id="audience-groups"></div>
+  <div id="audience-brackets"></div>
+</div>
+
+<div class="container hidden" id="page-org">
+  <div class="card header">
+    <h2>لوحة المنظم</h2>
+    <div class="row">
+      <button class="ghost" onclick="goHome()">خروج</button>
+      <button class="danger" onclick="resetAll()">مسح الجميع</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>1) تسجيل اللاعبين</h3>
+    <div class="row">
+      <input id="player-input" placeholder="اسم اللاعب">
+      <button onclick="addPlayer()">إضافة لاعب</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label style="display:flex;align-items:center;gap:8px">
+        <span>عدد الفرق في المجموعة:</span>
+        <select id="group-size" style="width:80px">
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4" selected>4</option>
+          <option value="5">5</option>
+        </select>
+      </label>
+      <button class="secondary" onclick="runGroupsDraw()">🎲 قرعة عشوائية</button>
+      <button onclick="startManualGrouping()" style="background: var(--cyan);">👆 توزيع يدوي</button>
+    </div>
+    <div id="players-list" class="row" style="margin-top:10px"></div>
+  </div>
+
+  <div id="manual-grouping-container" style="display:none;"></div>
+
+  <div class="card">
+    <h3>2) المجموعات والجدول</h3>
+    <div id="org-groups"></div>
+  </div>
+
+  <div class="card">
+    <h3>3) الأدوار الإقصائية</h3>
+    <div class="row" style="margin-bottom:8px">
+      <button onclick="createKnockoutFromGroups()">إنشاء الدور الثاني</button>
+      <button class="secondary" onclick="advanceKnockout('R2','R3')">إنشاء الدور الثالث</button>
+      <button class="secondary" onclick="advanceKnockout('R3','SF')">إنشاء نصف النهائي</button>
+      <button style="background: var(--cyan);" onclick="skipR3ToSemiFinal()">⏭️ تخطي الدور الثالث</button>
+      <button class="secondary" onclick="advanceFinals()">النهائي + مباراة ثالث</button>
+    </div>
+    <div id="org-brackets"></div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
